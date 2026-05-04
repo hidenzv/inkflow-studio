@@ -3,8 +3,28 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+
+import { AuthProvider } from "@/lib/auth-context";
+import { TenantProvider } from "@/lib/tenant-context";
+import { RequireAuth } from "@/components/guards/RequireAuth";
+import { RequireStudio } from "@/components/guards/RequireStudio";
+
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Onboarding from "./pages/Onboarding";
+import NotFound from "./pages/NotFound";
+
+import StudioLayout from "./components/studio/StudioLayout";
+import Overview from "./pages/studio/Overview";
+import Appointments from "./pages/studio/Appointments";
+import Clients from "./pages/studio/Clients";
+import Artists from "./pages/studio/Artists";
+import Services from "./pages/studio/Services";
+import Budgets from "./pages/studio/Budgets";
+import Finance from "./pages/studio/Finance";
+import Notifications from "./pages/studio/Notifications";
+import Settings from "./pages/studio/Settings";
 
 const queryClient = new QueryClient();
 
@@ -14,11 +34,35 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <AuthProvider>
+          <TenantProvider>
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+
+              <Route path="/onboarding" element={
+                <RequireAuth><Onboarding /></RequireAuth>
+              } />
+
+              <Route path="/dashboard" element={
+                <RequireAuth><RequireStudio><StudioLayout /></RequireStudio></RequireAuth>
+              }>
+                <Route index element={<Overview />} />
+                <Route path="agenda" element={<Appointments />} />
+                <Route path="clientes" element={<Clients />} />
+                <Route path="tatuadores" element={<Artists />} />
+                <Route path="servicos" element={<Services />} />
+                <Route path="orcamentos" element={<Budgets />} />
+                <Route path="financeiro" element={<Finance />} />
+                <Route path="notificacoes" element={<Notifications />} />
+                <Route path="configuracoes" element={<Settings />} />
+              </Route>
+
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </TenantProvider>
+        </AuthProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

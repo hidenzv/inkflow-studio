@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useAuth } from "@/lib/auth-context";
+import { sanitizeText, isValidEmail, normalizePhoneBR } from "@/lib/utils";
 import { toast } from "sonner";
 
 export default function Register() {
@@ -22,12 +23,16 @@ export default function Register() {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password.length < 8) { toast.error("Senha deve ter ao menos 8 caracteres"); return; }
+    const emailNorm = String(email).trim().toLowerCase();
+    if (!isValidEmail(emailNorm)) { toast.error("Email inválido"); return; }
+    const phoneNorm = normalizePhoneBR(phone);
+    if (phone && !phoneNorm) { toast.error("Telefone inválido (DD+Número)"); return; }
     setBusy(true);
     const { error } = await supabase.auth.signUp({
-      email, password,
+      email: emailNorm, password,
       options: {
         emailRedirectTo: `${window.location.origin}/onboarding`,
-        data: { full_name: fullName, phone },
+        data: { full_name: sanitizeText(fullName, 255) ?? fullName.trim(), phone: phoneNorm },
       },
     });
     setBusy(false);

@@ -8,6 +8,8 @@ import { AuthProvider } from "@/lib/auth-context";
 import { TenantProvider } from "@/lib/tenant-context";
 import { RequireAuth } from "@/components/guards/RequireAuth";
 import { RequireStudio } from "@/components/guards/RequireStudio";
+import { SuperAdminGuard } from "@/components/guards/SuperAdminGuard";
+import SuperAdmin from "@/pages/SuperAdmin";
 
 import Landing from "./pages/Landing";
 import Login from "./pages/Login";
@@ -58,6 +60,10 @@ const App = () => (
                 <Route path="notificacoes" element={<Notifications />} />
                 <Route path="configuracoes" element={<Settings />} />
               </Route>
+
+              <Route path="/super-admin" element={
+                <RequireAuth><SuperAdminGuard><SuperAdmin /></SuperAdminGuard></RequireAuth>
+              } />
 
               <Route path="*" element={<NotFound />} />
             </Routes>

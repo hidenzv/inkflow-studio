@@ -32,7 +32,7 @@ export default function Onboarding() {
     setBusy(true);
     const slug = name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-    const { data, error } = await supabase.rpc("create_studio_workspace", {
+    const { data, error } = await supabase.rpc("create_studio_workspace_with_subscription", {
       _name: name, _slug: slug, _cnpj: cnpj || null, _phone: phone || null,
       _email: email || null, _address: address || null, _city: city || null, _state: stateUf || null,
     });

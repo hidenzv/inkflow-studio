@@ -32,7 +32,7 @@ export default function Register() {
       email: emailNorm, password,
       options: {
         emailRedirectTo: `${window.location.origin}/onboarding`,
-        data: { full_name: sanitizeText(fullName, 255) ?? fullName.trim(), phone: phoneNorm },
+        data: { full_name: sanitizeText(fullName).slice(0, 255) || fullName.trim(), phone: phoneNorm },
       },
     });
     setBusy(false);

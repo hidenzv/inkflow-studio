@@ -15,9 +15,7 @@ export function SuperAdminGuard({ children }: { children: ReactNode }) {
       try {
         const { data, error } = await supabase.rpc('is_super_admin', { _user_id: user.id });
         if (error) { setOk(false); return; }
-        // PostgREST returns { is_super_admin: true } sometimes; handle truthy
-        if (data === true || data === 't' || (data && data[0] === true)) setOk(true);
-        else setOk(Boolean(data));
+        setOk(data === true);
       } catch (e) {
         setOk(false);
       }

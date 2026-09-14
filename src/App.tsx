@@ -15,6 +15,7 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Onboarding from "./pages/Onboarding";
+import Plans from "./pages/Plans";
 import NotFound from "./pages/NotFound";
 
 import StudioLayout from "./components/studio/StudioLayout";

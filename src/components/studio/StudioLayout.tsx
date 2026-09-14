@@ -3,7 +3,7 @@ import { useAuth } from "@/lib/auth-context";
 import { useTenant } from "@/lib/tenant-context";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar, Users, Scissors, FileText, DollarSign, Bell, Settings, LayoutDashboard, LogOut, Palette } from "lucide-react";
+import { Calendar, Users, Scissors, FileText, DollarSign, Bell, Settings, LayoutDashboard, LogOut, Palette, CreditCard } from "lucide-react";
 
 const NAV = [
   { to: "/dashboard", label: "Visão geral", icon: LayoutDashboard, end: true },
@@ -14,6 +14,7 @@ const NAV = [
   { to: "/dashboard/orcamentos", label: "Orçamentos", icon: FileText },
   { to: "/dashboard/financeiro", label: "Financeiro", icon: DollarSign },
   { to: "/dashboard/notificacoes", label: "Notificações", icon: Bell },
+  { to: "/dashboard/assinatura", label: "Assinatura", icon: CreditCard },
   { to: "/dashboard/configuracoes", label: "Configurações", icon: Settings },
 ];
 

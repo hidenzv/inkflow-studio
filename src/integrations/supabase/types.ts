@@ -147,6 +147,72 @@ export type Database = {
           },
         ]
       }
+      billing_invoices: {
+        Row: {
+          amount_cents: number
+          created_at: string
+          created_by: string | null
+          currency: string
+          description: string | null
+          due_date: string | null
+          external_invoice_id: string | null
+          hosted_invoice_url: string | null
+          id: string
+          paid_at: string | null
+          status: Database["public"]["Enums"]["invoice_status"]
+          studio_id: string
+          subscription_id: string | null
+          updated_at: string
+        }
+        Insert: {
+          amount_cents?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string | null
+          due_date?: string | null
+          external_invoice_id?: string | null
+          hosted_invoice_url?: string | null
+          id?: string
+          paid_at?: string | null
+          status?: Database["public"]["Enums"]["invoice_status"]
+          studio_id: string
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          amount_cents?: number
+          created_at?: string
+          created_by?: string | null
+          currency?: string
+          description?: string | null
+          due_date?: string | null
+          external_invoice_id?: string | null
+          hosted_invoice_url?: string | null
+          id?: string
+          paid_at?: string | null
+          status?: Database["public"]["Enums"]["invoice_status"]
+          studio_id?: string
+          subscription_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "billing_invoices_studio_id_fkey"
+            columns: ["studio_id"]
+            isOneToOne: false
+            referencedRelation: "studios"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "billing_invoices_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "studio_subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       budgets: {
         Row: {
           artist_id: string | null
@@ -382,6 +448,66 @@ export type Database = {
           },
         ]
       }
+      plans: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          currency: string
+          description: string | null
+          external_price_id: string | null
+          features: Json
+          highlighted: boolean
+          id: string
+          interval: string
+          max_appointments_month: number
+          max_artists: number
+          max_users: number
+          name: string
+          price_cents: number
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          external_price_id?: string | null
+          features?: Json
+          highlighted?: boolean
+          id?: string
+          interval?: string
+          max_appointments_month?: number
+          max_artists?: number
+          max_users?: number
+          name: string
+          price_cents?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          currency?: string
+          description?: string | null
+          external_price_id?: string | null
+          features?: Json
+          highlighted?: boolean
+          id?: string
+          interval?: string
+          max_appointments_month?: number
+          max_artists?: number
+          max_users?: number
+          name?: string
+          price_cents?: number
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -456,6 +582,56 @@ export type Database = {
           },
         ]
       }
+      studio_invitations: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          expires_at: string
+          id: string
+          invited_by: string | null
+          role: Database["public"]["Enums"]["app_role"]
+          status: Database["public"]["Enums"]["invitation_status"]
+          studio_id: string
+          token: string
+          updated_at: string
+        }
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["invitation_status"]
+          studio_id: string
+          token?: string
+          updated_at?: string
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          expires_at?: string
+          id?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+          status?: Database["public"]["Enums"]["invitation_status"]
+          studio_id?: string
+          token?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_invitations_studio_id_fkey"
+            columns: ["studio_id"]
+            isOneToOne: false
+            referencedRelation: "studios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       studio_members: {
         Row: {
           created_at: string
@@ -490,6 +666,72 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "studio_members_studio_id_fkey"
+            columns: ["studio_id"]
+            isOneToOne: false
+            referencedRelation: "studios"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      studio_subscriptions: {
+        Row: {
+          cancel_at_period_end: boolean
+          canceled_at: string | null
+          created_at: string
+          current_period_end: string | null
+          current_period_start: string
+          external_customer_id: string | null
+          external_subscription_id: string | null
+          id: string
+          plan_id: string
+          started_at: string
+          status: Database["public"]["Enums"]["subscription_status"]
+          studio_id: string
+          trial_ends_at: string | null
+          updated_at: string
+        }
+        Insert: {
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string
+          external_customer_id?: string | null
+          external_subscription_id?: string | null
+          id?: string
+          plan_id: string
+          started_at?: string
+          status?: Database["public"]["Enums"]["subscription_status"]
+          studio_id: string
+          trial_ends_at?: string | null
+          updated_at?: string
+        }
+        Update: {
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          created_at?: string
+          current_period_end?: string | null
+          current_period_start?: string
+          external_customer_id?: string | null
+          external_subscription_id?: string | null
+          id?: string
+          plan_id?: string
+          started_at?: string
+          status?: Database["public"]["Enums"]["subscription_status"]
+          studio_id?: string
+          trial_ends_at?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "studio_subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "studio_subscriptions_studio_id_fkey"
             columns: ["studio_id"]
             isOneToOne: false
             referencedRelation: "studios"
@@ -574,6 +816,20 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_studio_invitation: { Args: { _token: string }; Returns: string }
+      cancel_subscription: {
+        Args: { _cancel?: boolean; _studio_id: string }
+        Returns: undefined
+      }
+      create_invoice_manual: {
+        Args: {
+          _amount_cents: number
+          _description?: string
+          _due_date: string
+          _studio_id: string
+        }
+        Returns: string
+      }
       create_studio_workspace: {
         Args: {
           _address?: string
@@ -586,6 +842,37 @@ export type Database = {
           _state?: string
         }
         Returns: string
+      }
+      get_saas_overview: {
+        Args: never
+        Returns: {
+          active_studios: number
+          arr_cents: number
+          invoices_overdue: number
+          mrr_cents: number
+          total_active_users: number
+          total_studios: number
+          trialing_studios: number
+        }[]
+      }
+      get_subscription_status: {
+        Args: { _studio_id: string }
+        Returns: {
+          cancel_at_period_end: boolean
+          current_period_end: string
+          max_appointments_month: number
+          max_artists: number
+          max_users: number
+          plan_code: string
+          plan_name: string
+          price_cents: number
+          status: Database["public"]["Enums"]["subscription_status"]
+          subscription_id: string
+          trial_ends_at: string
+          used_appointments_month: number
+          used_artists: number
+          used_users: number
+        }[]
       }
       is_studio_member: {
         Args: { _studio_id: string; _user_id: string }
@@ -603,6 +890,14 @@ export type Database = {
           studio_id: string
         }[]
       }
+      plan_limit_for: {
+        Args: { _kind: string; _studio_id: string }
+        Returns: number
+      }
+      request_plan_change: {
+        Args: { _plan_code: string; _studio_id: string }
+        Returns: string
+      }
       studio_has_role: {
         Args: {
           _roles: Database["public"]["Enums"]["app_role"][]
@@ -614,6 +909,17 @@ export type Database = {
       studio_member_role: {
         Args: { _studio_id: string; _user_id: string }
         Returns: Database["public"]["Enums"]["app_role"]
+      }
+      studio_team: {
+        Args: { _studio_id: string }
+        Returns: {
+          created_at: string
+          full_name: string
+          member_id: string
+          role: Database["public"]["Enums"]["app_role"]
+          status: Database["public"]["Enums"]["member_status"]
+          user_id: string
+        }[]
       }
     }
     Enums: {
@@ -631,6 +937,14 @@ export type Database = {
         | "cancelled"
         | "no_show"
       budget_status: "draft" | "sent" | "approved" | "rejected" | "expired"
+      invitation_status: "pending" | "accepted" | "revoked" | "expired"
+      invoice_status:
+        | "draft"
+        | "open"
+        | "paid"
+        | "overdue"
+        | "void"
+        | "refunded"
       member_status: "active" | "invited" | "suspended"
       notification_type:
         | "appointment"
@@ -648,6 +962,12 @@ export type Database = {
       payment_status: "pending" | "paid" | "refunded" | "failed"
       studio_plan: "trial" | "starter" | "pro" | "enterprise"
       studio_status: "active" | "suspended" | "trial" | "cancelled"
+      subscription_status:
+        | "trialing"
+        | "active"
+        | "past_due"
+        | "canceled"
+        | "expired"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -791,6 +1111,8 @@ export const Constants = {
         "no_show",
       ],
       budget_status: ["draft", "sent", "approved", "rejected", "expired"],
+      invitation_status: ["pending", "accepted", "revoked", "expired"],
+      invoice_status: ["draft", "open", "paid", "overdue", "void", "refunded"],
       member_status: ["active", "invited", "suspended"],
       notification_type: [
         "appointment",
@@ -810,6 +1132,13 @@ export const Constants = {
       payment_status: ["pending", "paid", "refunded", "failed"],
       studio_plan: ["trial", "starter", "pro", "enterprise"],
       studio_status: ["active", "suspended", "trial", "cancelled"],
+      subscription_status: [
+        "trialing",
+        "active",
+        "past_due",
+        "canceled",
+        "expired",
+      ],
     },
   },
 } as const

@@ -15,6 +15,7 @@ export default function Landing() {
             <Link to="/dashboard"><Button>Acessar painel</Button></Link>
           ) : (
             <>
+              <Link to="/planos"><Button variant="ghost">Planos</Button></Link>
               <Link to="/login"><Button variant="ghost">Entrar</Button></Link>
               <Link to="/register"><Button>Criar estúdio</Button></Link>
             </>

@@ -1,15 +1,15 @@
 # Roadmap — InkFlow
 
 ## Em andamento
-- [ ] Corrigir erros de build (billingService, SuperAdminGuard, Register)
-- [ ] Schema de cobrança: planos, assinaturas, faturas, limites por plano
-- [ ] Página de planos (pública + dentro do painel)
-- [ ] Portal de assinatura: plano atual, upgrade/downgrade, histórico de faturas
 - [ ] Gestão de equipe: convite por email, alterar cargo, suspender/remover
-- [ ] Bloqueio de novos convites ao atingir limite do plano
 
 ## Bloqueado
 - [ ] Pagamento online (Stripe) — aguardando conclusão do formulário de habilitação pelo usuário
+- [ ] Desativar confirmação de email no painel de autenticação
 
 ## Concluído
 - [x] Base multi-tenant, autenticação, onboarding, entidades operacionais
+- [x] Estrutura de cobrança: planos, assinaturas, faturas, limites por plano
+- [x] Página pública de planos (/planos)
+- [x] Portal de assinatura no painel (/dashboard/assinatura) com plano atual, uso, upgrade/downgrade, cancelamento e histórico de faturas
+- [x] Painel da plataforma com receita e faturas em atraso

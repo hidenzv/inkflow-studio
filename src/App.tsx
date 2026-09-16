@@ -28,6 +28,7 @@ import Budgets from "./pages/studio/Budgets";
 import Finance from "./pages/studio/Finance";
 import Notifications from "./pages/studio/Notifications";
 import Settings from "./pages/studio/Settings";
+import Billing from "./pages/studio/Billing";
 
 const queryClient = new QueryClient();
 
@@ -43,6 +44,7 @@ const App = () => (
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/planos" element={<Plans />} />
 
               <Route path="/onboarding" element={
                 <RequireAuth><Onboarding /></RequireAuth>
@@ -59,6 +61,7 @@ const App = () => (
                 <Route path="orcamentos" element={<Budgets />} />
                 <Route path="financeiro" element={<Finance />} />
                 <Route path="notificacoes" element={<Notifications />} />
+                <Route path="assinatura" element={<Billing />} />
                 <Route path="configuracoes" element={<Settings />} />
               </Route>
 
